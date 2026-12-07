@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentación Práctica · Rediseño del sitio web de Quálitas Costa Rica</title>
+<style>
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  src: url(data:font/woff2;base64,__MONTSERRAT_BASE64__) format('woff2');
+}
+:root {
+  --primario: #2E3A59;
+  --primario-osc: #1B2236;
+  --primario-claro: #E6E9EF;
+  --acento: #5F6B7D;      /* gris azulado legible sobre blanco */
+  --acento-deco: #9AA3AF; /* gris de la paleta, solo decorativo */
+  --acento-claro: #F0F1F3;
+  --texto: #1B2236;
+  --gris: #6B7484;
+  --linea: #E2E5EA;
+  --fondo: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #1d1f20; font-family: 'Montserrat', system-ui, sans-serif; color: var(--texto); }
+body { overflow: hidden; }
+
+/* ---------- Escenario ---------- */
+#deck { position: absolute; top: 50%; left: 50%; width: 1280px; height: 720px; transform-origin: center center; }
+.slide {
+  position: absolute; inset: 0; width: 1280px; height: 720px; overflow: hidden;
+  background: var(--fondo); padding: 64px 80px 56px;
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s;
+}
+.slide.activa { opacity: 1; visibility: visible; z-index: 2; transition: opacity .9s ease, visibility 0s; animation: enfocar 1.3s cubic-bezier(.25,.1,.25,1) both; }
+
+/* ---------- Animaciones ---------- */
+@keyframes enfocar { from { opacity: 0; filter: blur(10px); transform: scale(1.01); } }
+
+
+/* ---------- Ondas decorativas ---------- */
+.portada::after, .seccion::after, .cierre::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.portada > :not(.pie), .seccion > :not(.pie), .cierre > :not(.pie) { position: relative; z-index: 1; }
+.portada .pie, .seccion .pie, .cierre .pie { z-index: 1; }
+.portada::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201280%20720'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M1280%2C0%20L1070%2C0%20C990%2C170%201190%2C400%201030%2C720%20L1280%2C720%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.18'%2F%3E%3Cpath%20d%3D'M1280%2C0%20L1140%2C0%20C1070%2C200%201240%2C420%201100%2C720%20L1280%2C720%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.35'%2F%3E%3Cpath%20d%3D'M1280%2C0%20L1215%2C0%20C1160%2C230%201290%2C450%201180%2C720%20L1280%2C720%20Z'%20fill%3D'%231B2236'%20fill-opacity%3D'0.85'%2F%3E%3C%2Fsvg%3E"); }
+.seccion::after, .cierre::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201280%20720'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2C400%20C220%2C500%20420%2C630%20760%2C720%20L0%2C720%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.15'%2F%3E%3Cpath%20d%3D'M0%2C490%20C190%2C570%20350%2C665%20560%2C720%20L0%2C720%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.3'%2F%3E%3Cpath%20d%3D'M0%2C575%20C150%2C635%20270%2C695%20380%2C720%20L0%2C720%20Z'%20fill%3D'%231B2236'%20fill-opacity%3D'0.8'%2F%3E%3Cpath%20d%3D'M1280%2C0%20L880%2C0%20C1030%2C50%201170%2C140%201280%2C280%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.15'%2F%3E%3Cpath%20d%3D'M1280%2C0%20L1060%2C0%20C1150%2C40%201230%2C100%201280%2C170%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.3'%2F%3E%3C%2Fsvg%3E"); }
+.seccion.blanca.espejo::after { transform: scaleX(-1); }
+.seccion.blanca.espejo .pie .num { color: #fff; }
+.seccion.blanca::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201280%20720'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2C400%20C220%2C500%20420%2C630%20760%2C720%20L0%2C720%20Z'%20fill%3D'%23D3DDF0'%20fill-opacity%3D'1'%2F%3E%3Cpath%20d%3D'M0%2C490%20C190%2C570%20350%2C665%20560%2C720%20L0%2C720%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.75'%2F%3E%3Cpath%20d%3D'M0%2C575%20C150%2C635%20270%2C695%20380%2C720%20L0%2C720%20Z'%20fill%3D'%231B2236'%20fill-opacity%3D'1'%2F%3E%3Cpath%20d%3D'M1280%2C0%20L880%2C0%20C1030%2C50%201170%2C140%201280%2C280%20Z'%20fill%3D'%23D3DDF0'%20fill-opacity%3D'1'%2F%3E%3Cpath%20d%3D'M1280%2C0%20L1060%2C0%20C1150%2C40%201230%2C100%201280%2C170%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.75'%2F%3E%3C%2Fsvg%3E"); }
+
+.slide:not(.portada):not(.seccion):not(.cierre)::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background: no-repeat 0 0 / 100% 100% url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201280%20720'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M1280%2C0%20L1060%2C0%20C1140%2C30%201220%2C80%201280%2C150%20Z'%20fill%3D'%23D3DDF0'%20fill-opacity%3D'1'%2F%3E%3Cpath%20d%3D'M1280%2C0%20L1170%2C0%20C1215%2C22%201255%2C55%201280%2C90%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.75'%2F%3E%3Cpath%20d%3D'M0%2C620%20C110%2C650%20210%2C690%20300%2C720%20L0%2C720%20Z'%20fill%3D'%23D3DDF0'%20fill-opacity%3D'1'%2F%3E%3Cpath%20d%3D'M0%2C665%20C70%2C685%20130%2C705%20180%2C720%20L0%2C720%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.75'%2F%3E%3C%2Fsvg%3E"); }
+.slide:not(.portada):not(.seccion):not(.cierre) > :not(.pie) { position: relative; z-index: 1; }
+.slide:not(.portada):not(.seccion):not(.cierre) .pie { z-index: 1; }
+/* tabla de análisis */
+table.analisis { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 19px; font-weight: 500; line-height: 1.4; background: #fff; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
+table.analisis th { background: var(--primario); color: #fff; text-align: left; font-weight: 700; padding: 10px 20px; }
+table.analisis td { padding: 9px 20px; border-top: 1px solid var(--linea); vertical-align: top; }
+table.analisis td:first-child { font-weight: 600; color: var(--primario); width: 38%; }
+table.analisis tbody tr:nth-child(even) td { background: var(--acento-claro); }
+.facilito { font-size: 19px; font-weight: 500; margin-top: 16px; }
+/* barra de marca superior y pie */
+.slide::before { display: none; }
+.pie { position: absolute; left: 80px; right: 80px; bottom: 22px; display: flex; justify-content: space-between; font-size: 16px; color: var(--gris); letter-spacing: .02em; }
+.pie .num { font-weight: 700; color: var(--primario); }
+
+/* ---------- Tipografía ---------- */
+.eyebrow { font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--acento); margin-bottom: 10px; }
+h1 { font-size: 54px; line-height: 1.1; font-weight: 800; color: var(--primario); }
+h2 { font-size: 40px; line-height: 1.15; font-weight: 800; color: var(--primario); margin-bottom: 28px; }
+h3 { font-size: 21px; font-weight: 700; color: var(--texto); margin-bottom: 8px; }
+p, li { font-size: 21px; line-height: 1.45; }
+.nota-fig { font-style: normal; white-space: nowrap; }
+.nota-fig em { font-style: italic; }
+.referencias { display:flex; flex-direction:column; gap:22px; margin: auto 0; padding-bottom: 60px; font-size:20px; line-height:1.5; max-width:1060px; }
+.referencias p { padding-left:48px; text-indent:-48px; }
+.referencias a { color: inherit; text-decoration: none; word-break: break-all; }
+.lead { font-size: 25px; line-height: 1.45; max-width: 980px; }
+.peq { font-size: 16px; color: var(--gris); }
+strong { font-weight: 700; color: var(--primario); }
+.acento { color: var(--acento); }
+ul.lista { list-style: none; display: grid; gap: 14px; }
+ul.lista li { padding-left: 30px; position: relative; }
+ul.lista li::before { content: ""; position: absolute; left: 4px; top: calc(.725em - 3.5px); width: 7px; height: 7px; border-radius: 50%; background: var(--acento-deco); }
+
+/* Marcador de dato pendiente */
+.todo { background: #fff3a6; color: #6a5500; border: 1px dashed #c9a800; border-radius: 4px; padding: 0 6px; font-weight: 600; }
+
+/* ---------- Layouts ---------- */
+.cuerpo { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.cols { display: grid; gap: 32px; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+.tarjeta { background: #fafafa; border: 1px solid var(--linea); border-top: 5px solid var(--primario); border-radius: 10px; padding: 22px 24px; }
+.tarjeta.t { border-top-color: var(--acento); }
+.tarjeta p, .tarjeta li { font-size: 18px; }
+.ico { width: 46px; height: 46px; border-radius: 10px; background: var(--primario-claro); color: var(--primario); display: grid; place-items: center; margin-bottom: 14px; }
+.tarjeta.t .ico { background: var(--acento-claro); color: var(--acento); }
+.tarjeta.compacta { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; padding: 16px 20px; }
+.tarjeta.compacta .ico { grid-row: span 2; margin: 0; }
+.tarjeta.compacta h3 { margin: 0 0 2px; }
+.s-contexto .tarjeta { padding: 14px 20px; }
+.s-contexto .tarjeta p { font-size: 18px; line-height: 1.45; font-weight: 500; }
+.s-contexto .tarjeta h3 { font-size: 20px; margin-bottom: 4px; }
+.s-contexto .ico { width: 36px; height: 36px; margin-bottom: 8px; }
+.s-contexto .ico svg { width: 20px; height: 20px; }
+.ico svg { width: 26px; height: 26px; }
+.chip { display: inline-block; font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--acento-claro); color: var(--acento); margin: 0 6px 6px 0; }
+.chip.m { background: var(--primario-claro); color: var(--primario); }
+.chip.g { background: #eee; color: var(--gris); }
+
+/* Portada y cierres */
+.portada { background: linear-gradient(135deg, var(--primario) 0%, var(--primario-osc) 100%); color: #fff; justify-content: space-between; }
+.portada::before { display: none; }
+.portada h1 { color: #fff; font-size: 56px; max-width: 980px; }
+.portada .eyebrow { color: #fff; }
+.portada .subt { font-size: 22px; color: #fff; margin-top: 14px; }
+.portada .meta { display: grid; grid-template-columns: auto auto; gap: 2px 48px; font-size: 22px; font-weight: 600; line-height: 1.45; justify-content: start; }
+.portada .meta span:nth-child(odd) { font-weight: 600; }
+.portada .inst { font-size: 22px; font-weight: 600; line-height: 1.45; color: #fff; }
+.portada .todo { color: #6a5500; }
+.portada .pie { color: #fff; }
+.seccion .pie { color: rgba(255,255,255,.7); }
+.portada .pie .num, .seccion .pie .num { color: #fff; }
+.seccion { background: var(--primario); color: #fff; justify-content: center; }
+.seccion h1 { color: #fff; font-size: 64px; }
+.seccion .eyebrow { color: #C3CAD5; font-size: 20px; }
+.seccion.blanca { background: #fff; color: var(--texto); }
+.seccion.blanca h1 { color: var(--primario); }
+.seccion.blanca .pie { color: var(--gris); }
+.seccion.blanca .pie .num { color: var(--primario); }
+.pregunta { align-items: center; }
+.pregunta h1 { font-size: 72px; white-space: nowrap; }
+.seccion .num-grande { font-size: 160px; font-weight: 800; line-height: 1; color: rgba(255,255,255,.14); position: absolute; right: 80px; bottom: 40px; }
+
+/* Agenda */
+.agenda { counter-reset: a; list-style: none; display: grid; grid-template-columns: 1fr; gap: 0; max-width: 760px; }
+.agenda li { counter-increment: a; display: flex; align-items: center; gap: 18px; font-size: 23px; font-weight: 600; padding: 9px 0; border-bottom: 1px solid var(--linea); }
+.agenda li::before { content: counter(a, decimal-leading-zero); font-size: 30px; font-weight: 800; color: var(--acento); min-width: 52px; }
+
+/* Tabla de arquitectura */
+table { width: 100%; border-collapse: collapse; font-size: 18px; }
+th { text-align: left; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); padding: 0 16px 10px; border-bottom: 2px solid var(--primario); }
+td { padding: 13px 16px; border-bottom: 1px solid var(--linea); vertical-align: top; line-height: 1.35; }
+td:first-child { font-weight: 700; color: var(--primario); white-space: nowrap; }
+.estado { font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.e-ok { background: var(--acento-claro); color: var(--acento); }
+.e-pausa { background: #fff1dc; color: #9a5b00; }
+.e-no { background: #eee; color: var(--gris); }
+
+/* Capturas antes / después */
+.capturas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; min-height: 0; }
+.cap { display: flex; flex-direction: column; min-height: 0; }
+.cap .etq { font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; color: var(--gris); }
+.cap.despues .etq { color: var(--acento); }
+.cap figure { flex: 1; min-height: 0; position: relative; }
+.cap img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; border: 1px solid var(--linea); border-radius: 8px; box-shadow: 0 6px 18px rgba(27,34,54,.12); }
+.capturas.apilado { grid-template-columns: 1fr; grid-template-rows: 27fr 44fr; gap: 16px; }
+.capturas.apilado .cap { flex-direction: row; align-items: stretch; gap: 18px; }
+.capturas.apilado .cap .etq { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; margin: 0; }
+.cap figure.falta img { display: none; }
+.cap figure.falta::after { content: "Captura pendiente\A" attr(data-archivo); white-space: pre; text-align: center; font-size: 15px; line-height: 1.6; color: #8a7400; background: #fffbe0; border: 2px dashed #d8bf2a; position: absolute; inset: 12px; border-radius: 8px; display: grid; place-items: center; }
+.notas-cap { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+/* Ciclo de metodología */
+.ciclo { display: flex; align-items: stretch; gap: 0; }
+.paso { flex: 1; text-align: center; padding: 22px 14px; position: relative; }
+.paso .n { width: 64px; height: 64px; border-radius: 50%; background: var(--primario); color: #fff; font-size: 26px; font-weight: 800; display: grid; place-items: center; margin: 0 auto 14px; }
+.paso:nth-child(even) .n { background: var(--acento); }
+.paso h3 { font-size: 20px; }
+.paso p { font-size: 16px; color: var(--gris); line-height: 1.4; }
+.paso:not(:last-child)::after { content: "→"; position: absolute; right: -12px; top: 36px; font-size: 30px; color: #c3c6c7; }
+.retorno { margin-top: 18px; text-align: center; font-size: 17px; color: var(--acento); font-weight: 600; }
+
+/* Problema / solución */
+.ps { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.ps .caso { border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.ps .caso .sol { flex: 1; }
+.ps .caso .prob { padding: 16px 20px; background: #F0F1F3; border-left: 5px solid var(--primario); }
+.ps .caso .sol { padding: 16px 20px; border-left: 5px solid var(--acento); }
+.ps .caso b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.ps .caso .prob b { color: var(--primario); }
+.ps .caso .sol b { color: var(--acento); }
+.ps .caso p { font-size: 17px; line-height: 1.4; }
+code { white-space: nowrap; font-family: Consolas, 'Courier New', monospace; font-size: .92em; background: #E6E9EF; padding: 1px 6px; border-radius: 4px; color: #2E3A59; }
+
+/* Métricas */
+.kpi { border-radius: 12px; padding: 26px 24px; background: #fafafa; border: 1px solid var(--linea); }
+.kpi .v { font-size: 48px; font-weight: 800; color: var(--primario); line-height: 1.1; }
+.kpi .l { font-size: 17px; color: var(--gris); margin-top: 6px; }
+
+/* Preguntas */
+.cierre { background: linear-gradient(135deg, var(--primario-osc) 0%, var(--primario) 100%); color: #fff; justify-content: center; align-items: center; text-align: center; }
+.cierre::before { display: none; }
+.cierre h1 { color: #fff; font-size: 96px; }
+.cierre .gracias { font-size: 40px; font-weight: 600; color: #C3CAD5; margin-bottom: 24px; }
+.cierre .pie { color: rgba(255,255,255,.75); }
+.cierre .pie .num { color: #fff; }
+
+/* ---------- Navegación (pantalla) ---------- */
+#progreso { position: fixed; left: 0; bottom: 0; height: 5px; background: var(--acento-deco); width: 0; transition: width .3s ease; z-index: 10; }
+#ayuda { transition: opacity 1s; position: fixed; right: 16px; top: 12px; font: 12px 'Montserrat', sans-serif; color: rgba(255,255,255,.45); z-index: 10; user-select: none; }
+body.fs #ayuda, #ayuda.oculta { opacity: 0; }
+
+/* ---------- Impresión / PDF ---------- */
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  html, body { background: #fff; overflow: visible; height: auto; }
+  #deck { position: static; transform: none !important; width: 1280px; height: auto; }
+  .slide { position: relative; opacity: 1 !important; visibility: visible !important; transition: none !important; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  #progreso, #ayuda { display: none !important; }
+  .slide, .slide * { animation: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 1. PORTADA -->
+<section class="slide portada">
+  <div class="inst">Universidad de Costa Rica · Sede del Caribe<br>Bachillerato en Informática Empresarial<br>IF8100 Práctica Empresarial Supervisada · II ciclo 2026</div>
+  <div>
+    <h1>Actualización del Sitio Público de Quálitas Costa Rica</h1>
+  </div>
+  <div class="meta">
+    <span>Estudiante</span><span>Yudhansell Paniagua Montenegro</span>
+    <span>Carné</span><span>C35867</span>
+    <span>Docente</span><span>Luz Mariana Rivas Villatoro</span>
+    <span>Fecha</span><span>8 de diciembre de 2026</span>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 2. AGENDA -->
+<section class="slide">
+  <h2>Agenda</h2>
+  <div class="cuerpo">
+    <ol class="agenda">
+      <li>La empresa y el contexto de la práctica empresarial</li>
+      <li>¿Qué se buscaba?</li>
+      <li>Objetivos y metodología</li>
+      <li>Resultados y análisis</li>
+      <li>Conclusiones y recomendaciones</li>
+      <li>Preguntas</li>
+    </ol>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 3. SOBRE MÍ -->
+<section class="slide s-contexto">
+  <div class="eyebrow">Introducción</div>
+  <h2>Contexto de la práctica empresarial</h2>
+  <div class="cuerpo">
+    <div style="display:grid; gap:16px">
+      <div class="tarjeta t" style="width:560px; justify-self:center">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <h3>Quálitas Compañía de Seguros, Costa Rica</h3>
+        <p>Supervisor: Ricardo Castro Abarca<br>Presencial en el Edificio Ayra Corporativo, San José<br>Del 3 de agosto al 27 de noviembre de 2026<br>Lunes a viernes, horario de oficina</p>
+      </div>
+      <div class="cols c3" style="gap:20px">
+      <div class="tarjeta">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
+        <h3>¿Qué hace la empresa?</h3>
+        <p>Aseguradora especializada en seguros de automóviles, con departamento de TI para sistemas propios.</p>
+      </div>
+      <div class="tarjeta t">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>¿Dónde se ubica?</h3>
+        <p>Oficinas centrales en el Edificio Ayra Corporativo, San José.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>¿Departamento?</h3>
+        <p>Área: Tecnologías de Información (TI)<br>Rol: desarrollador web</p>
+      </div>
+      </div>
+    </div>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 5. CONTEXTO Y PROBLEMA -->
+<section class="slide">
+  <div class="eyebrow">Descripción del proyecto</div>
+  <h2>¿Qué se buscaba?</h2>
+  <div class="cuerpo">
+    <div class="cols c2" style="align-items:center">
+      <div>
+        <p class="lead">El sitio de Quálitas Costa Rica debía alinearse con el de <strong>Quálitas México</strong>, que sirvió como referencia visual.</p>
+        <p class="lead" style="margin-top:22px">El contenido y las decisiones de arquitectura se adaptaron al contexto de <strong class="acento">Costa Rica</strong>.</p>
+      </div>
+      <div class="tarjeta t">
+        <h3>Herramienta utilizada</h3>
+        <p>Liferay DXP</p>
+      </div>
+    </div>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 6. OBJETIVOS -->
+<section class="slide">
+  <div class="eyebrow">Descripción del proyecto</div>
+  <h2>Objetivos</h2>
+  <div class="cuerpo">
+    <div class="cols" style="grid-template-columns: 1fr 1.25fr; gap: 48px">
+      <div>
+        <h3 class="acento" style="margin-bottom:14px">Objetivo general</h3>
+        <p style="font-size:20px;line-height:1.5;font-weight:500">Adaptar la interfaz visual del sitio público de Quálitas Costa Rica (Quálitas Compañía de Seguros, s.f.-a) al nuevo estándar de diseño corporativo del sitio de Quálitas México (Quálitas Compañía de Seguros, s.f.-b), garantizando consistencia de marca, mejor experiencia de usuario y cumplimiento del nuevo lineamiento visual regional, sin alterar ninguna funcionalidad ni servicio existente.</p>
+      </div>
+      <div>
+        <h3 class="acento" style="margin-bottom:14px">Objetivos específicos</h3>
+        <ul class="lista" style="gap:12px">
+          <li style="font-size:20px;font-weight:500">Comparar el sitio de Costa Rica con el de México.</li>
+          <li style="font-size:20px;font-weight:500">Implementar el nuevo sistema de diseño (colores, tipografía, espaciado y componentes) siguiendo el diseño de México.</li>
+          <li style="font-size:20px;font-weight:500">Adaptar los componentes visuales al nuevo estándar, manteniendo íntegro el contenido local (textos, servicios, contactos y vínculos regulatorios de SUGESE).</li>
+          <li style="font-size:20px;font-weight:500">Garantizar que el sitio funcione correctamente en celulares, tabletas y computadoras.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 7. METODOLOGÍA -->
+<section class="slide seccion blanca pregunta">
+  <h1>Metodología utilizada</h1>
+  <p class="lead" style="margin-top:18px; text-align:center; text-wrap:balance">No se definió una metodología formal y el trabajo se desarrolló de forma iterativa.</p>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 10. SECCIÓN RESULTADOS -->
+<section class="slide seccion blanca espejo">
+  <h1>Resultados</h1>
+  <p class="lead" style="margin-top:18px">Se rediseñaron los componentes principales del sitio, manteniendo el contenido local.</p>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 12. HEADER Y MENÚ -->
+<section class="slide">
+  <div class="eyebrow">Resultados</div>
+  <h2 style="margin-bottom:18px">Encabezado y menú de navegación</h2>
+  <div class="capturas apilado">
+    <div class="cap"><div class="etq">Antes</div><figure data-archivo="img/header-antes.png"><img src="img/header-antes.png" alt="Encabezado antes del rediseño"></figure></div>
+    <div class="cap despues"><div class="etq">Después</div><figure data-archivo="img/header-despues.png"><img src="img/header-despues.png" alt="Encabezado después del rediseño"></figure></div>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 14. BANNER -->
+<section class="slide">
+  <div class="eyebrow">Resultados</div>
+  <h2 style="margin-bottom:18px">Carrusel principal</h2>
+  <div class="capturas">
+    <div class="cap"><div class="etq">Antes</div><figure data-archivo="img/banner-antes.png"><img src="img/banner-antes.png" alt="Carrusel antes del rediseño"></figure></div>
+    <div class="cap despues"><div class="etq">Después</div><figure data-archivo="img/banner-despues.png"><img src="img/banner-despues.png" alt="Carrusel después del rediseño"></figure></div>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 15. ACORDEONES -->
+<section class="slide">
+  <div class="eyebrow">Resultados</div>
+  <h2 style="margin-bottom:18px">Acordeón de documentos</h2>
+  <div class="capturas">
+    <div class="cap"><div class="etq">Antes</div><figure data-archivo="img/acordeones-antes.png"><img src="img/acordeones-antes.png" alt="Acordeón antes"></figure></div>
+    <div class="cap despues"><div class="etq">Después</div><figure data-archivo="img/acordeones-despues.png"><img src="img/acordeones-despues.png" alt="Acordeón después"></figure></div>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 15b. TARJETAS -->
+<section class="slide">
+  <div class="eyebrow">Resultados</div>
+  <h2 style="margin-bottom:18px">Tarjetas informativas</h2>
+  <div class="capturas">
+    <div class="cap"><div class="etq">Antes</div><figure data-archivo="img/tarjetas-antes.png"><img src="img/tarjetas-antes.png" alt="Tarjetas antes"></figure></div>
+    <div class="cap despues"><div class="etq">Después</div><figure data-archivo="img/tarjetas-despues.png"><img src="img/tarjetas-despues.png" alt="Tarjetas después"></figure></div>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- ANÁLISIS -->
+<section class="slide">
+  <div class="eyebrow">Análisis</div>
+  <h2>Cumplimiento de los objetivos</h2>
+  <div class="cuerpo">
+    <table class="analisis">
+      <thead><tr><th>Objetivo específico</th><th>Qué se logró</th></tr></thead>
+      <tbody>
+        <tr><td>Comparar el sitio de Costa Rica con el de México</td><td>Se comparó el sitio de Costa Rica con el de México para identificar diferencias de diseño y funcionalidad, y se usó como referencia en cada componente rediseñado.</td></tr>
+        <tr><td>Implementar el nuevo sistema de diseño</td><td>Se actualizaron las secciones del sitio público de Quálitas Costa Rica con los colores, la tipografía y el estilo del sitio público de Quálitas México.</td></tr>
+        <tr><td>Adaptar los componentes manteniendo el contenido local</td><td>Se adaptó el rediseño conservando la información propia de Costa Rica, administrada de forma centralizada.</td></tr>
+        <tr><td>Que funcione en celular, tableta y computadora</td><td>Se desarrolló el sitio de modo que se adapta a todos los tamaños de pantalla.</td></tr>
+      </tbody>
+    </table>
+    <p class="facilito"><strong>Lo que facilitó el trabajo:</strong> contar con el sitio de México como modelo, y que Liferay permite la reutilización de componentes.</p>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 21. SECCIÓN CONCLUSIONES -->
+<section class="slide seccion">
+  <h1>Conclusiones y recomendaciones</h1>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 22. CONCLUSIONES -->
+<section class="slide">
+  <div class="eyebrow">Conclusiones</div>
+  <h2>Conclusiones</h2>
+  <div class="cuerpo">
+    <ul class="lista" style="gap:22px; font-size:22px; font-weight:500">
+      <li>Elegir la herramienta adecuada de Liferay para cada pieza permitió agilizar el desarrollo.</li>
+      <li>Revisar cada componente en distintos tamaños de pantalla permitió que el sitio se adaptara a celulares, tabletas y computadoras.</li>
+      <li>Documentar las decisiones y los errores facilitó retomar el trabajo y que otras personas pudieran darle mantenimiento.</li>
+      <li>Las revisiones semanales de resultados permitieron corregir a tiempo y mantener el trabajo alineado con lo que esperaba la empresa.</li>
+    </ul>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 23. RECOMENDACIONES -->
+<section class="slide">
+  <div class="eyebrow">Recomendaciones</div>
+  <h2>Recomendaciones para futuras prácticas</h2>
+  <div class="cuerpo">
+    <ul class="lista" style="gap:24px; font-size:24px; font-weight:500">
+      <li>Acordar alcance y entregables desde el inicio</li>
+      <li>Tener un ambiente de pruebas separado</li>
+      <li>Documentar las decisiones mientras se trabaja</li>
+      <li>Solicitar retroalimentación</li>
+    </ul>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 25. DECLARACIÓN DE IA -->
+<section class="slide">
+  <div class="eyebrow">Declaración</div>
+  <h2>Uso de inteligencia artificial</h2>
+  <div class="cuerpo">
+    <p class="lead" style="font-size:24px;font-weight:500">Para elaborar esta presentación se utilizó la herramienta de inteligencia artificial Claude, de Anthropic. Su uso se limitó a apoyo en la estructura, el diseño visual y la revisión de todas las diapositivas.</p>
+    <p class="lead" style="font-size:24px;font-weight:500;margin-top:20px">Los resultados, las decisiones técnicas y las conclusiones fueron definidos y revisados por la persona estudiante, quien es responsable del contenido final.</p>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+
+<!-- REFERENCIAS (APA 7) -->
+<section class="slide">
+  <h2 style="text-align:center;margin-bottom:36px">Referencias</h2>
+  <div class="referencias">
+    <p>Quálitas Compañía de Seguros. (s.f.-a). <em>Quálitas Costa Rica</em>. Recuperado el 7 de diciembre de 2026, de https://www.qualitas.co.cr/web/qcr</p>
+    <p>Quálitas Compañía de Seguros. (s.f.-b). <em>Quálitas México</em>. Recuperado el 7 de diciembre de 2026, de https://www.qualitas.com.mx</p>
+  </div>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+<!-- 24. PREGUNTAS -->
+<section class="slide cierre">
+  <p class="gracias">Gracias por su atención</p>
+  <h1>¿Preguntas?</h1>
+  <div class="pie"><span></span><span class="num"></span></div>
+</section>
+
+</div>
+<div id="progreso"></div>
+<div id="ayuda">← → navegar · F pantalla completa</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var deck = document.getElementById('deck');
+  var barra = document.getElementById('progreso');
+  var actual = 0;
+
+  // Marca las capturas que aún no existen
+  document.querySelectorAll('.cap figure img').forEach(function (img) {
+    function falta() { img.parentNode.classList.add('falta'); }
+    if (img.complete && img.naturalWidth === 0) falta();
+    img.addEventListener('error', falta);
+  });
+
+  function escalar() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+
+  function ir(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === actual && slides[n].classList.contains('activa')) return;
+    slides[actual].classList.remove('activa');
+    actual = n;
+    slides[actual].classList.add('activa');
+    barra.style.width = ((actual + 1) / slides.length * 100) + '%';
+    if (location.hash !== '#' + (actual + 1)) history.replaceState(null, '', '#' + (actual + 1));
+  }
+
+  function pantallaCompleta() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+  document.addEventListener('fullscreenchange', function () {
+    document.body.classList.toggle('fs', !!document.fullscreenElement);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
+        e.preventDefault(); ir(actual + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
+        e.preventDefault(); ir(actual - 1); break;
+      case 'Home': ir(0); break;
+      case 'End': ir(slides.length - 1); break;
+      case 'f': case 'F': pantallaCompleta(); break;
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (e.clientX < window.innerWidth / 3) ir(actual - 1); else ir(actual + 1);
+  });
+
+  slides.forEach(function (sl, i) { var n = sl.querySelector('.pie .num'); if (n) n.textContent = i + 1; });
+  setTimeout(function () { document.getElementById("ayuda").classList.add("oculta"); }, 5000);
+  window.addEventListener('resize', escalar);
+  escalar();
+  var h = parseInt(location.hash.slice(1), 10);
+  ir(isNaN(h) ? 0 : h - 1);
+})();
+</script>
+</body>
+</html>
