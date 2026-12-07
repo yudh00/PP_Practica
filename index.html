@@ -57,10 +57,11 @@ body { overflow: hidden; }
 .s-capturas { padding: 52px 48px 44px; }
 .s-capturas .capturas { gap: 20px; }
 /* tabla de análisis */
-table.analisis { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 19px; font-weight: 500; line-height: 1.4; background: #fff; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
+table.analisis { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 18px; font-weight: 500; line-height: 1.4; background: #fff; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
 table.analisis th { background: var(--primario); color: #fff; text-align: left; font-weight: 700; padding: 10px 20px; }
 table.analisis td { padding: 9px 20px; border-top: 1px solid var(--linea); vertical-align: top; }
-table.analisis td:first-child { font-weight: 600; color: var(--primario); width: 38%; }
+table.analisis td:first-child, table.analisis th:first-child { width: 46%; }
+table.analisis td:first-child { font-weight: 600; color: var(--primario); white-space: normal; }
 table.analisis tbody tr:nth-child(even) td { background: var(--acento-claro); }
 .facilito { font-size: 19px; font-weight: 500; margin-top: 16px; }
 /* barra de marca superior y pie */
@@ -396,13 +397,12 @@ body.fs #ayuda, #ayuda.oculta { opacity: 0; }
     <table class="analisis">
       <thead><tr><th>Objetivo específico</th><th>Qué se logró</th></tr></thead>
       <tbody>
-        <tr><td>Comparar el sitio de Costa Rica con el de México</td><td>Se comparó el sitio de Costa Rica con el de México para identificar diferencias de diseño y funcionalidad, y se usó como referencia en cada componente rediseñado.</td></tr>
-        <tr><td>Implementar el nuevo sistema de diseño</td><td>Se actualizaron las secciones del sitio público de Quálitas Costa Rica con los colores, la tipografía y el estilo del sitio público de Quálitas México.</td></tr>
-        <tr><td>Adaptar los componentes manteniendo el contenido local</td><td>Se adaptó el rediseño conservando la información propia de Costa Rica, administrada de forma centralizada.</td></tr>
-        <tr><td>Que funcione en celular, tableta y computadora</td><td>Se desarrolló el sitio de modo que se adapta a todos los tamaños de pantalla.</td></tr>
+        <tr><td>Comparar el sitio de Costa Rica con el de México.</td><td>Se comparó el sitio de Costa Rica con el de México para identificar diferencias de diseño y funcionalidad, y se usó como referencia en cada componente rediseñado.</td></tr>
+        <tr><td>Implementar el nuevo sistema de diseño (colores, tipografía, espaciado y componentes) siguiendo el diseño de México.</td><td>Se actualizaron las secciones del sitio público de Quálitas Costa Rica con los colores, la tipografía y el estilo del sitio público de Quálitas México.</td></tr>
+        <tr><td>Adaptar los componentes visuales al nuevo estándar, manteniendo íntegro el contenido local (textos, servicios, contactos y vínculos regulatorios de SUGESE).</td><td>Se adaptó el rediseño conservando la información propia de Costa Rica, administrada de forma centralizada.</td></tr>
+        <tr><td>Garantizar que el sitio funcione correctamente en celulares, tabletas y computadoras.</td><td>Se desarrolló el sitio de modo que se adapta a todos los tamaños de pantalla.</td></tr>
       </tbody>
     </table>
-    <p class="facilito"><strong>Lo que facilitó el trabajo:</strong> contar con el sitio de México como modelo, y que Liferay permite la reutilización de componentes.</p>
   </div>
   <div class="pie"><span></span><span class="num"></span></div>
 </section>
@@ -422,7 +422,7 @@ body.fs #ayuda, #ayuda.oculta { opacity: 0; }
       <li>Elegir la herramienta adecuada de Liferay para cada pieza permitió agilizar el desarrollo.</li>
       <li>Revisar cada componente en distintos tamaños de pantalla permitió que el sitio se adaptara a celulares, tabletas y computadoras.</li>
       <li>Documentar las decisiones y los errores facilitó retomar el trabajo y que otras personas pudieran darle mantenimiento.</li>
-      <li>Las revisiones semanales de resultados permitieron corregir a tiempo y mantener el trabajo alineado con lo que esperaba la empresa.</li>
+      <li>Las revisiones de resultados permitieron corregir a tiempo y mantener el trabajo alineado con lo que esperaba la empresa.</li>
     </ul>
   </div>
   <div class="pie"><span></span><span class="num"></span></div>
@@ -434,10 +434,12 @@ body.fs #ayuda, #ayuda.oculta { opacity: 0; }
   <h2>Recomendaciones para futuras prácticas</h2>
   <div class="cuerpo">
     <ul class="lista" style="gap:24px; font-size:24px; font-weight:500">
+      <li>Llevar un orden propio de las tareas realizadas</li>
       <li>Acordar alcance y entregables desde el inicio</li>
-      <li>Tener un ambiente de pruebas separado</li>
+      <li>Indagar sobre las tecnologías que se utilizan para el desarrollo</li>
       <li>Documentar las decisiones mientras se trabaja</li>
-      <li>Solicitar retroalimentación</li>
+      <li>Tener buena comunicación</li>
+      <li>Solicitar retroalimentación para realizar mejoras</li>
     </ul>
   </div>
   <div class="pie"><span></span><span class="num"></span></div>
