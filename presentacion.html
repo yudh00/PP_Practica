@@ -54,6 +54,8 @@ body { overflow: hidden; }
 .slide:not(.portada):not(.seccion):not(.cierre)::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background: no-repeat 0 0 / 100% 100% url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201280%20720'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M1280%2C0%20L1060%2C0%20C1140%2C30%201220%2C80%201280%2C150%20Z'%20fill%3D'%23D3DDF0'%20fill-opacity%3D'1'%2F%3E%3Cpath%20d%3D'M1280%2C0%20L1170%2C0%20C1215%2C22%201255%2C55%201280%2C90%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.75'%2F%3E%3Cpath%20d%3D'M0%2C620%20C110%2C650%20210%2C690%20300%2C720%20L0%2C720%20Z'%20fill%3D'%23D3DDF0'%20fill-opacity%3D'1'%2F%3E%3Cpath%20d%3D'M0%2C665%20C70%2C685%20130%2C705%20180%2C720%20L0%2C720%20Z'%20fill%3D'%237E9CCB'%20fill-opacity%3D'0.75'%2F%3E%3C%2Fsvg%3E"); }
 .slide:not(.portada):not(.seccion):not(.cierre) > :not(.pie) { position: relative; z-index: 1; }
 .slide:not(.portada):not(.seccion):not(.cierre) .pie { z-index: 1; }
+.s-capturas { padding: 52px 48px 44px; }
+.s-capturas .capturas { gap: 20px; }
 /* tabla de análisis */
 table.analisis { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 19px; font-weight: 500; line-height: 1.4; background: #fff; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
 table.analisis th { background: var(--primario); color: #fff; text-align: left; font-weight: 700; padding: 10px 20px; }
@@ -160,7 +162,7 @@ td:first-child { font-weight: 700; color: var(--primario); white-space: nowrap; 
 .cap img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; border: 1px solid var(--linea); border-radius: 8px; box-shadow: 0 6px 18px rgba(27,34,54,.12); }
 .capturas.apilado { grid-template-columns: 1fr; grid-template-rows: 27fr 44fr; gap: 16px; }
 .capturas.apilado .cap { flex-direction: row; align-items: stretch; gap: 18px; }
-.capturas.apilado .cap .etq { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; margin: 0; }
+.capturas.apilado .cap .etq { width: 92px; flex: none; align-self: center; margin: 0; }
 .cap figure.falta img { display: none; }
 .cap figure.falta::after { content: "Captura pendiente\A" attr(data-archivo); white-space: pre; text-align: center; font-size: 15px; line-height: 1.6; color: #8a7400; background: #fffbe0; border: 2px dashed #d8bf2a; position: absolute; inset: 12px; border-radius: 8px; display: grid; place-items: center; }
 .notas-cap { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
@@ -343,7 +345,7 @@ body.fs #ayuda, #ayuda.oculta { opacity: 0; }
 </section>
 
 <!-- 12. HEADER Y MENÚ -->
-<section class="slide">
+<section class="slide s-capturas">
   <div class="eyebrow">Resultados</div>
   <h2 style="margin-bottom:18px">Encabezado y menú de navegación</h2>
   <div class="capturas apilado">
@@ -354,10 +356,10 @@ body.fs #ayuda, #ayuda.oculta { opacity: 0; }
 </section>
 
 <!-- 14. BANNER -->
-<section class="slide">
+<section class="slide s-capturas">
   <div class="eyebrow">Resultados</div>
   <h2 style="margin-bottom:18px">Carrusel principal</h2>
-  <div class="capturas">
+  <div class="capturas apilado" style="grid-template-rows: 325fr 412fr">
     <div class="cap"><div class="etq">Antes</div><figure data-archivo="img/banner-antes.png"><img src="img/banner-antes.png" alt="Carrusel antes del rediseño"></figure></div>
     <div class="cap despues"><div class="etq">Después</div><figure data-archivo="img/banner-despues.png"><img src="img/banner-despues.png" alt="Carrusel después del rediseño"></figure></div>
   </div>
@@ -365,7 +367,7 @@ body.fs #ayuda, #ayuda.oculta { opacity: 0; }
 </section>
 
 <!-- 15. ACORDEONES -->
-<section class="slide">
+<section class="slide s-capturas">
   <div class="eyebrow">Resultados</div>
   <h2 style="margin-bottom:18px">Acordeón de documentos</h2>
   <div class="capturas">
@@ -376,7 +378,7 @@ body.fs #ayuda, #ayuda.oculta { opacity: 0; }
 </section>
 
 <!-- 15b. TARJETAS -->
-<section class="slide">
+<section class="slide s-capturas">
   <div class="eyebrow">Resultados</div>
   <h2 style="margin-bottom:18px">Tarjetas informativas</h2>
   <div class="capturas">
